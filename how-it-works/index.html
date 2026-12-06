@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en" class="v-fieldnotes">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How FaceOnLive Works: ID Check Steps From Selfie to Result</title>
+<meta name="description" content="Field notes on how FaceOnLive verifies identity: document capture, liveness, face match, AML screening, and where manual review still matters.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="dairyx2008-png">
+<link rel="canonical" href="https://dairyx2008-png.github.io/how-it-works/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/style.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FaceOnLive">
+<meta property="og:title" content="How FaceOnLive Works: ID Check Steps From Selfie to Result">
+<meta property="og:description" content="Field notes on how FaceOnLive verifies identity: document capture, liveness, face match, AML screening, and where manual review still matters.">
+<meta property="og:url" content="https://dairyx2008-png.github.io/how-it-works/">
+<meta property="og:image" content="/assets/og-guide.svg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://dairyx2008-png.github.io/#site", "name": "FaceOnLive notes", "url": "https://dairyx2008-png.github.io/how-it-works/", "inLanguage": "en"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Start", "item": "/"}, {"@type": "ListItem", "position": 2, "name": "How it works", "item": "/how-it-works/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does FaceOnLive work without a human reviewer?", "acceptedAnswer": {"@type": "Answer", "text": "Mostly, but not entirely. Clear documents and good lighting should pass automatically, while old documents, glare, cropped photos and possible twins are better sent to manual review."}}, {"@type": "Question", "name": "What does the user need to provide?", "acceptedAnswer": {"@type": "Answer", "text": "An ID document such as a passport, national ID, driver licence or residence permit, plus a live selfie taken in the flow. Screening for AML, PEP and sanctions uses the details read from the document."}}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="brand" href="/"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>FaceOnLive notes</span></a>
+<nav class="top" aria-label="Pages"><a href="/">Start</a><a href="/how-it-works/" aria-current="page">How it works</a><a href="/checklist/">Checklist</a><a href="/faq/">FAQ</a></nav>
+<button class="theme" type="button" aria-label="Toggle colour theme">◐</button>
+</div></header>
+<div class="hero"><div class="wrap">
+<h1>How a FaceOnLive identity check runs, one step at a time</h1>
+<p class="lead">These are my notes on what happens between a user opening a sign-up flow and the business getting a verified or rejected result. FaceOnLive pairs a selfie with an ID document, runs several checks on them, and leaves hard cases for a person to review.</p>
+<p><a class="cta" href="https://faceonlive.com/?utm_source=github&utm_medium=pages&utm_campaign=dairyx2008-png">Request a test run</a>
+<a class="cta secondary" href="/how-it-works/">See how it works</a></p>
+<ul class="trust"><li>Accepts passports, national ID cards, driver licences and residence permits</li><li>Liveness check is meant to reject a photo of a photo and a screen replay</li><li>Delivered as an API or SDK for web and mobile apps</li></ul>
+</div></div>
+
+<main id="main"><section class="block"><div class="wrap"><nav class="toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#s0">What the developer actually does</a></li><li><a href="#s1">Where it struggles</a></li><li><a href="#s2">Who tends to use it</a></li><li><a href="#s3">Comparing it with other vendors</a></li></ol></nav><h2 id="s0">What the developer actually does</h2><p>Integration is either a direct API call or the SDK dropped into a web or mobile app. The app sends the captured images, then reads back the check results and decides what to do with them. The business still owns the rules, for example whether a failed face match means a retry or a rejection.</p></div></section><section class="block"><div class="wrap"><h2 id="s1">Where it struggles</h2><p>Very old documents are a weak spot, because worn or unusual layouts are harder to read and verify. Glare, cropped photos and poor lighting cause trouble too, and identical twins can confuse a face match. That is why I would keep manual review in the process and not treat the automated result as final.</p></div></section><section class="block"><div class="wrap"><h2 id="s2">Who tends to use it</h2><p>The typical buyers are fintech, crypto, marketplaces, gaming, telecom and HR onboarding teams. In each case the job is the same: confirm a remote person is who they claim to be before giving them an account or access.</p></div></section><section class="block"><div class="wrap"><h2 id="s3">Comparing it with other vendors</h2><p>Onfido, Jumio, Sumsub, Veriff, Persona, Au10tix and ID.me all cover parts of this same ground. When comparing, I would look at which countries and document types each supports, whether AML screening is bundled, how the review tooling works, and how pricing is structured. ID.me is better known for reusable digital credentials, so it is a slightly different shape of product.</p></div></section><section class="block"><div class="wrap"><h2>Step by step</h2><ol class="steps"><li><h3>User opens the capture flow</h3><p>The business embeds FaceOnLive in its web or mobile app, and the user is asked to pick a document type. Nothing is checked yet. This step just sets up the camera and tells the user what to expect.</p></li><li><h3>Document photo is read and checked</h3><p>The user photographs the front, and the back if the document has one. FaceOnLive reads the printed data and looks at the document itself, and it can ask for a retake if the shot is cropped or has glare.</p></li><li><h3>Selfie with a liveness test</h3><p>The user then takes a selfie, and the liveness step tries to tell a real person in front of the camera from a printed photo or a video played on a screen. A failed attempt is flagged, not quietly passed.</p></li><li><h3>Face match against the ID portrait</h3><p>The selfie is compared with the portrait printed on the document, and the result is a match decision the business can act on. Only the face is compared here; the document checks happen separately.</p></li><li><h3>AML screening and a final decision</h3><p>The extracted name and details can be screened against AML, PEP and sanctions lists as part of onboarding. The business gets the combined outcome, and borderline cases go to manual review.</p></li></ol></div></section><section class="block"><div class="wrap"><h2>Questions</h2><details><summary>Does FaceOnLive work without a human reviewer?</summary><p>Mostly, but not entirely. Clear documents and good lighting should pass automatically, while old documents, glare, cropped photos and possible twins are better sent to manual review.</p></details><details><summary>What does the user need to provide?</summary><p>An ID document such as a passport, national ID, driver licence or residence permit, plus a live selfie taken in the flow. Screening for AML, PEP and sanctions uses the details read from the document.</p></details></div></section>
+<section class="block"><div class="wrap"><h2>Keep reading</h2><div class="next">
+<a href="/">Start<span>the process</span></a><a href="/checklist/">Checklist<span>the checks</span></a><a href="/faq/">FAQ<span>common questions</span></a>
+</div></div></section>
+</main>
+<footer class="site"><div class="wrap">
+<p>Notes kept by dairyx2008-png. Tool: <a href="https://faceonlive.com">faceonlive.com</a></p>
+<p><a href="/">Start</a> · <a href="/how-it-works/">How it works</a> ·
+<a href="/checklist/">Checklist</a> · <a href="/faq/">FAQ</a></p>
+</div></footer>
+<script src="/assets/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dairyx2008-png.github.io/sitemap.xml

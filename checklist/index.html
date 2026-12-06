@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en" class="v-fieldnotes">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FaceOnLive Verification Checklist: Field Notes for KYC Testing</title>
+<meta name="description" content="My working checklist for testing FaceOnLive before launch: document types, liveness, face match, AML screening, and when to send cases to manual review.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="dairyx2008-png">
+<link rel="canonical" href="https://dairyx2008-png.github.io/checklist/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/style.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FaceOnLive">
+<meta property="og:title" content="FaceOnLive Verification Checklist: Field Notes for KYC Testing">
+<meta property="og:description" content="My working checklist for testing FaceOnLive before launch: document types, liveness, face match, AML screening, and when to send cases to manual review.">
+<meta property="og:url" content="https://dairyx2008-png.github.io/checklist/">
+<meta property="og:image" content="/assets/og-checklist.svg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://dairyx2008-png.github.io/#site", "name": "FaceOnLive notes", "url": "https://dairyx2008-png.github.io/checklist/", "inLanguage": "en"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Start", "item": "/"}, {"@type": "ListItem", "position": 2, "name": "Checklist", "item": "/checklist/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I compare FaceOnLive with Onfido, Jumio, Sumsub or Veriff using this list?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Run the same documents, the same bad photos and the same spoof attempts through each provider, then compare what passed, what was rejected and what was sent to review. Judge them on your own test set, not on marketing pages."}}, {"@type": "Question", "name": "Does automated verification replace manual review?", "acceptedAnswer": {"@type": "Answer", "text": "No. Old documents, glare, cropped photos, bad lighting and identical twins can still cause trouble, so I keep a manual review step for borderline results."}}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="brand" href="/"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>FaceOnLive notes</span></a>
+<nav class="top" aria-label="Pages"><a href="/">Start</a><a href="/how-it-works/">How it works</a><a href="/checklist/" aria-current="page">Checklist</a><a href="/faq/">FAQ</a></nav>
+<button class="theme" type="button" aria-label="Toggle colour theme">◐</button>
+</div></header>
+<div class="hero"><div class="wrap">
+<h1>A plain checklist for testing FaceOnLive identity verification before launch</h1>
+<p class="lead">These are my notes on what to check before putting FaceOnLive in front of real customers. I wrote them as a list I can tick off, with the reasons underneath.</p>
+<p><a class="cta" href="https://faceonlive.com/?utm_source=github&utm_medium=pages&utm_campaign=dairyx2008-png">Start my test run</a>
+<a class="cta secondary" href="/how-it-works/">See how it works</a></p>
+<ul class="trust"><li>Handles passport, national ID, driver licence and residence permit documents</li><li>Liveness checks aim to reject a photo of a photo and screen replays</li><li>Selfie-to-document face match and AML/PEP and sanctions screening sit in the same onboarding flow</li></ul>
+</div></div>
+
+<main id="main"><section class="block"><div class="wrap"><nav class="toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#s0">Start with your own customer documents</a></li><li><a href="#s1">Break the capture on purpose</a></li><li><a href="#s2">Decide where people step in</a></li></ol></nav><h2>Before you trust a result</h2><ul class="check"><li>List every document type and issuing country your customers actually hold</li><li>Test each of those documents with a real, current sample</li><li>Try one very old document and note exactly how it fails</li><li>Shoot a document with glare and confirm the retake prompt appears</li><li>Submit a cropped document photo and check it is rejected, not guessed at</li><li>Run a selfie in poor lighting and see what the user is told</li><li>Hold up a printed photo and a phone screen to test liveness</li><li>Check that the face match compares the selfie to the document portrait</li><li>Test two people who look alike, or twins if you can, and send those to review</li><li>Run a name that should hit a sanctions or PEP list and one that should not</li><li>Confirm the SDK or API result codes map to approve, retry and manual review</li><li>Write down who reviews borderline cases and how fast they must answer</li></ul></div></section><section class="block"><div class="wrap"><h2 id="s0">Start with your own customer documents</h2><p>Vendor lists of supported documents are a starting point only. I would pull together the documents my users really carry and run each one through FaceOnLive myself.</p><p>Very old documents are the first weak spot I expect, so I test at least one and record the result.</p></div></section><section class="block"><div class="wrap"><h2 id="s1">Break the capture on purpose</h2><p>Glare, cropped edges and dim rooms are what real users produce. I take bad photos deliberately and check that FaceOnLive asks for a retake instead of passing or failing without explanation.</p><p>Then I try spoofs: a printed photo, a photo on another phone, a replayed video. Liveness should turn all of them away.</p></div></section><section class="block"><div class="wrap"><h2 id="s2">Decide where people step in</h2><p>Identical twins and poor-quality documents are cases where a human should look. I set a clear rule for which results go to manual review and who owns that queue.</p><p>I also note how AML and PEP screening results are shown, so a reviewer can act on a hit without guessing.</p></div></section><section class="block"><div class="wrap"><h2>Questions</h2><details><summary>Can I compare FaceOnLive with Onfido, Jumio, Sumsub or Veriff using this list?</summary><p>Yes. Run the same documents, the same bad photos and the same spoof attempts through each provider, then compare what passed, what was rejected and what was sent to review. Judge them on your own test set, not on marketing pages.</p></details><details><summary>Does automated verification replace manual review?</summary><p>No. Old documents, glare, cropped photos, bad lighting and identical twins can still cause trouble, so I keep a manual review step for borderline results.</p></details></div></section>
+<section class="block"><div class="wrap"><h2>Keep reading</h2><div class="next">
+<a href="/">Start<span>the process</span></a><a href="/how-it-works/">How it works<span>the full workflow</span></a><a href="/faq/">FAQ<span>common questions</span></a>
+</div></div></section>
+</main>
+<footer class="site"><div class="wrap">
+<p>Notes kept by dairyx2008-png. Tool: <a href="https://faceonlive.com">faceonlive.com</a></p>
+<p><a href="/">Start</a> · <a href="/how-it-works/">How it works</a> ·
+<a href="/checklist/">Checklist</a> · <a href="/faq/">FAQ</a></p>
+</div></footer>
+<script src="/assets/app.js" defer></script>
+</body>
+</html>
